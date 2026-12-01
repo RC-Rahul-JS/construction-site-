@@ -38,9 +38,9 @@ export default function ServicesPreview() {
   const ServiceCard = ({ service }) => {
     const Icon = typeof service.icon === 'string' ? (FaIcons[service.icon] || FaIcons.FaWrench) : service.icon;
     return (
-      <div className="service-card group w-[190px] sm:w-[215px] flex-shrink-0 cursor-pointer rounded-xl bg-dark-200 border border-white/5 hover:border-gold/30 transition-all duration-300">
+      <div className="service-card group w-[210px] sm:w-[238px] flex-shrink-0 cursor-pointer rounded-xl bg-dark-200 border border-white/5 hover:border-gold/30 transition-all duration-300">
         {/* Image */}
-        <div className="relative h-24 overflow-hidden rounded-t-xl">
+        <div className="relative h-28 overflow-hidden rounded-t-xl">
           <img
             src={service.image}
             alt={service.title}
@@ -53,23 +53,23 @@ export default function ServicesPreview() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-dark-200 via-dark-200/30 to-transparent" />
           {/* Icon badge */}
-          <div className="absolute top-2 right-2 w-7 h-7 rounded-lg bg-gold/20 backdrop-blur-sm border border-gold/30
+          <div className="absolute top-2.5 right-2.5 w-7 h-7 rounded-lg bg-gold/20 backdrop-blur-sm border border-gold/30
           flex items-center justify-center shadow-lg">
-            <Icon size={12} className="text-gold" />
+            <Icon size={13} className="text-gold" />
           </div>
         </div>
 
         {/* Content */}
-        <div className="p-3">
-          <h3 className="font-heading text-white font-semibold text-[13px] mb-1 line-clamp-1 group-hover:text-gold transition-colors duration-300">
+        <div className="p-3.5">
+          <h3 className="font-heading text-white font-semibold text-sm mb-1.5 line-clamp-1 group-hover:text-gold transition-colors duration-300">
             {service.title}
           </h3>
-          <p className="text-gray-400 text-[11px] leading-snug mb-2 line-clamp-2">
+          <p className="text-gray-400 text-[11px] leading-relaxed mb-2.5 line-clamp-2">
             {service.shortDesc}
           </p>
           <Link
             to={`/services/${service.slug}`}
-            className="inline-flex items-center gap-1.5 text-gold text-[10px] font-semibold tracking-wide uppercase
+            className="inline-flex items-center gap-1.5 text-gold text-[10.5px] font-semibold tracking-wide uppercase
             hover:gap-2.5 transition-all duration-300"
           >
             Learn More <FiArrowRight size={10} />
@@ -95,10 +95,10 @@ export default function ServicesPreview() {
       </div>
 
       {/* Marquee Rows */}
-      <div className="mt-8 flex flex-col gap-4">
+      <div className="mt-9 flex flex-col gap-5">
         {/* Row 1: Left to Right */}
         <div className="flex w-max animate-marquee-right hover:[animation-play-state:paused]">
-          <div className="flex gap-4 px-2">
+          <div className="flex gap-5 px-2.5">
             {[...row1, ...row1, ...row1].map((service, i) => (
               <ServiceCard key={`${service.id}-${i}`} service={service} />
             ))}
@@ -107,7 +107,7 @@ export default function ServicesPreview() {
 
         {/* Row 2: Right to Left */}
         <div className="flex w-max animate-marquee-left hover:[animation-play-state:paused]">
-          <div className="flex gap-4 px-2">
+          <div className="flex gap-5 px-2.5">
             {[...row2, ...row2, ...row2].map((service, i) => (
               <ServiceCard key={`${service.id}-${i}`} service={service} />
             ))}

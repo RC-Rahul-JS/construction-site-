@@ -127,7 +127,7 @@ export default function ProjectDetail() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               onClick={() => openLightbox(coverUrl)}
-              className="relative rounded-2xl overflow-hidden h-[280px] sm:h-[420px] lg:h-[500px] mb-12 border border-white/10 group cursor-pointer shadow-2xl"
+              className="relative max-w-3xl mx-auto rounded-2xl overflow-hidden h-[200px] sm:h-[260px] lg:h-[320px] mb-10 border border-white/10 group cursor-pointer shadow-2xl"
             >
               <img
                 src={coverUrl}
