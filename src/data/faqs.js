@@ -2,7 +2,7 @@
 export const faqs = [
   {
     id: 1,
-    question: 'How much does home construction cost in Maharashtra?',
+    question: 'How much does home construction cost in India?',
     answer: 'Construction cost varies based on design, materials, and location. Typically, residential construction ranges from ₹1,800 to ₹3,500 per sq.ft. Premium construction with luxury finishes can go up to ₹5,000+ per sq.ft. We provide a detailed, transparent quote after an initial site visit and consultation.',
   },
   {

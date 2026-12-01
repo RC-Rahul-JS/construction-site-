@@ -11,7 +11,7 @@ const navLinks = [
   { label: 'Services', path: '/services' },
   { label: 'Portfolio', path: '/portfolio' },
   { label: 'Vastu', path: '/vastu' },
-  { label: 'Blog', path: '/blog' },
+  // { label: 'Blog', path: '/blog' },
   { label: 'Contact', path: '/contact' },
 ];
 
@@ -50,9 +50,9 @@ export default function Navbar() {
             <Link to="/" className="flex items-center gap-3 group">
               {settings.logo ? (
                 <img
-                  src={settings.logo}
-                  alt={settings.siteName || 'Logo'}
-                  className="h-10 w-auto max-w-[140px] object-contain"
+                  src={settings.logo.includes('Local-Prime') ? '/logo.png' : settings.logo}
+                  alt={settings.siteName || 'JB Circle'}
+                  className="h-11 sm:h-12 w-auto max-w-[180px] object-contain rounded-sm shadow-md transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               ) : (
                 <>
@@ -63,9 +63,9 @@ export default function Navbar() {
                   </div>
                   <div>
                     <span className="font-heading text-xl font-bold text-white tracking-wide">
-                      {settings.logoTextWhite || (settings.siteName || 'BuildCraft').split(' ')[0]}
+                      {settings.logoTextWhite || (settings.siteName || 'JabaliCircle').split(' ')[0]}
                       <span className="text-gradient-gold ml-1">
-                        {settings.logoTextGold !== undefined ? settings.logoTextGold : ((settings.siteName || 'BuildCraft').split(' ').length > 1 ? (settings.siteName || 'BuildCraft').split(' ').slice(1).join(' ') : 'Craft')}
+                        {settings.logoTextGold !== undefined ? settings.logoTextGold : ((settings.siteName || 'JabaliCircle').split(' ').length > 1 ? (settings.siteName || 'JabaliCircle').split(' ').slice(1).join(' ') : 'Craft')}
                       </span>
                     </span>
                     <p className="text-[9px] text-gray-500 tracking-[0.2em] uppercase leading-none -mt-0.5">

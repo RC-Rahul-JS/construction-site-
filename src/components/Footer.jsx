@@ -19,17 +19,18 @@ const quickLinks = [
 ];
 
 const serviceLinks = [
-  { label: 'Architecture', path: '/services/architecture' },
-  { label: 'Home Construction', path: '/services/home-construction' },
-  { label: 'Bungalow Design', path: '/services/bungalow' },
-  { label: 'Interior Design', path: '/services/interior' },
-  { label: 'Renovation', path: '/services/renovation' },
-  { label: 'Turnkey Projects', path: '/services/turnkey' },
-  { label: 'Structural Design', path: '/services/structural' },
+  { label: 'Architectural Design', path: '/services/architectural-design' },
+  { label: 'Building Planning', path: '/services/building-planning' },
+  { label: 'Map Approval', path: '/services/map-approval' },
+  { label: 'Structural Design', path: '/services/structural-design' },
+  { label: 'Construction', path: '/services/construction' },
+  { label: 'Turn Key Project', path: '/services/turnkey-project' },
+  { label: 'Land Survey', path: '/services/land-survey' },
+  { label: 'Colony Planning', path: '/services/colony-planning' },
 ];
 
 export default function Footer() {
-  const { settings, phoneLink, waLinkPlain } = useSiteSettings();
+  const { settings, phoneLink, phone2Link, displayPhone2, waLinkPlain } = useSiteSettings();
 
   const socials = [
     { icon: FaFacebookF, href: settings.facebook || '#', label: 'Facebook' },
@@ -45,12 +46,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link to="/" className="flex items-center gap-3 mb-6">
+            <Link to="/" className="inline-flex items-center gap-3 mb-6">
               {settings.logo ? (
                 <img
-                  src={settings.logo}
-                  alt={settings.siteName || 'Logo'}
-                  className="h-12 w-auto max-w-[160px] object-contain"
+                  src={settings.logo.includes('Local-Prime') ? '/logo.png' : settings.logo}
+                  alt={settings.siteName || 'JB Circle'}
+                  className="h-12 sm:h-14 w-auto max-w-[200px] object-contain rounded-sm shadow-md"
                 />
               ) : (
                 <>
@@ -61,9 +62,9 @@ export default function Footer() {
                   </div>
                   <div>
                     <span className="font-heading text-2xl font-bold text-white">
-                      {settings.logoTextWhite || (settings.siteName || 'BuildCraft').split(' ')[0]}
+                      {settings.logoTextWhite || (settings.siteName || 'JabaliCircle').split(' ')[0]}
                       <span className="text-gradient-gold ml-1">
-                        {settings.logoTextGold !== undefined ? settings.logoTextGold : ((settings.siteName || 'BuildCraft').split(' ').length > 1 ? (settings.siteName || 'BuildCraft').split(' ').slice(1).join(' ') : 'Craft')}
+                        {settings.logoTextGold !== undefined ? settings.logoTextGold : ((settings.siteName || 'JabaliCircle').split(' ').length > 1 ? (settings.siteName || 'JabaliCircle').split(' ').slice(1).join(' ') : 'Craft')}
                       </span>
                     </span>
                     <p className="text-[9px] text-gray-500 tracking-[0.2em] uppercase -mt-0.5">
@@ -74,7 +75,7 @@ export default function Footer() {
               )}
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
-              Building dreams into reality since 2010. Premium architecture, construction, and interior design solutions across Maharashtra.
+              Building dreams into reality since 2010. Premium architecture, construction, and interior design solutions across India, with our main office in Seoni, M.P.
             </p>
             {/* Socials */}
             <div className="flex gap-3">
@@ -146,7 +147,12 @@ export default function Footer() {
               </div>
               <div className="flex gap-3">
                 <FaPhone className="text-gold mt-0.5 shrink-0" size={14} />
-                <a href={phoneLink} className="text-gray-400 text-sm hover:text-gold transition-colors">{settings.phone}</a>
+                <div className="flex flex-col gap-1">
+                  <a href={phoneLink} className="text-gray-400 text-sm hover:text-gold transition-colors">{settings.phone}</a>
+                  {displayPhone2 && (
+                    <a href={phone2Link} className="text-gray-400 text-sm hover:text-gold transition-colors">{displayPhone2}</a>
+                  )}
+                </div>
               </div>
               <div className="flex gap-3">
                 <FaEnvelope className="text-gold mt-0.5 shrink-0" size={14} />
@@ -175,7 +181,7 @@ export default function Footer() {
       <div className="border-t border-white/5">
         <div className="container-custom py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-sm">
-            {settings.footerText || `© ${new Date().getFullYear()} BuildCraft Construction. All rights reserved.`}
+            {settings.footerText || `© ${new Date().getFullYear()} JabaliCircle Construction. All rights reserved.`}
           </p>
           <div className="flex gap-6">
             <Link to="#" className="text-gray-500 text-xs hover:text-gold transition-colors">Privacy Policy</Link>

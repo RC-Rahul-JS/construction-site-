@@ -7,10 +7,10 @@ import TeamSection from '../sections/TeamSection';
 import CTABanner from '../sections/CTABanner';
 
 const timeline = [
-  { year: '2010', title: 'Founded', desc: 'BuildCraft was established in Pune with a team of 5 passionate architects.' },
+  { year: '2010', title: 'Founded', desc: 'JabaliCircle was established in Seoni, M.P. with a team of 5 passionate architects.' },
   { year: '2013', title: '50 Projects', desc: 'Reached our 50th project milestone, expanding into commercial construction.' },
   { year: '2016', title: 'Interior Division', desc: 'Launched our dedicated interior design division, offering turnkey solutions.' },
-  { year: '2019', title: 'Pan-Maharashtra', desc: 'Expanded operations across Maharashtra with 30+ ongoing projects simultaneously.' },
+  { year: '2019', title: 'Pan-India', desc: 'Expanded operations across India with 30+ ongoing projects simultaneously.' },
   { year: '2022', title: '200 Projects', desc: 'Crossed 200 completed projects and 100 happy clients milestone.' },
   { year: '2025', title: 'Today', desc: '250+ projects, 50+ team members, and a legacy of excellence continues.' },
 ];
@@ -36,10 +36,10 @@ export default function About() {
   return (
     <>
       <Helmet>
-        <title>About Us | BuildCraft Construction</title>
-        <meta name="description" content="Learn about BuildCraft's 15+ years of construction excellence, our expert team, mission, and why we're Maharashtra's most trusted construction company." />
+        <title>About Us | JabaliCircle Construction</title>
+        <meta name="description" content="Learn about JabaliCircle's 15+ years of construction excellence, our expert team, mission, and why we're India's most trusted construction company." />
       </Helmet>
-
+ 
       {/* Page Hero */}
       <section className="relative pt-32 pb-20 bg-dark-100 overflow-hidden">
         <div className="absolute inset-0">
@@ -48,17 +48,17 @@ export default function About() {
         <div className="absolute inset-0 bg-gradient-to-b from-dark-100/60 to-dark-100" />
         <div className="container-custom relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="tag mb-4 inline-block">About BuildCraft</span>
+            <span className="tag mb-4 inline-block">About JabaliCircle</span>
             <h1 className="font-heading text-5xl md:text-6xl font-bold text-white mb-4">
               Our <span className="text-gradient-gold">Story</span>
             </h1>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              15 years of building dreams, creating landmarks, and transforming spaces across Maharashtra.
+              15 years of building dreams, creating landmarks, and transforming spaces across India.
             </p>
           </motion.div>
         </div>
       </section>
-
+ 
       {/* Company Intro */}
       <section className="section-py bg-dark">
         <div className="container-custom">
@@ -66,10 +66,10 @@ export default function About() {
             <div>
               <SectionTitle
                 tag="Who We Are"
-                title={<>Building Maharashtra's <span className="text-gradient-gold">Most Iconic</span> Spaces</>}
+                title={<>Building India's <span className="text-gradient-gold">Most Iconic</span> Spaces</>}
               />
               <p className="text-gray-400 leading-relaxed mb-6">
-                Founded in 2010, BuildCraft Construction has grown from a small architecture firm to Maharashtra's most trusted full-service construction company. We specialize in residential, commercial, and interior design projects with a commitment to quality that has never wavered.
+                Founded in 2010, JabaliCircle Construction has grown from a small architecture firm to India's most trusted full-service construction company. We specialize in residential, commercial, and interior design projects with a commitment to quality that has never wavered.
               </p>
               <p className="text-gray-400 leading-relaxed mb-8">
                 Every project we undertake is a testament to our belief that great spaces change lives. From humble 2BHK renovations to 24-storey commercial towers, we bring the same passion, precision, and professionalism to every build.

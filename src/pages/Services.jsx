@@ -23,12 +23,12 @@ export default function Services() {
   }, []);
 
 
-  if (loading) return <section className="section-py bg-dark text-white text-center">Loading services...</section>;
+
   return (
     <>
       <Helmet>
-        <title>Our Services | BuildCraft Construction</title>
-        <meta name="description" content="Explore BuildCraft's comprehensive construction services: architecture, home construction, bungalow design, interior design, renovation, Vastu consultancy, and more." />
+        <title>Our Services | JabaliCircle Construction</title>
+        <meta name="description" content="Explore JabaliCircle's comprehensive construction services: architecture, home construction, bungalow design, interior design, renovation, Vastu consultancy, and more." />
       </Helmet>
 
       {/* Hero */}
@@ -55,7 +55,14 @@ export default function Services() {
         <div className="container-custom">
           <SectionTitle tag="Expert Services" title={<>Everything You Need, <span className="text-gradient-gold">Under One Roof</span></>} center />
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, i) => {
+            {loading ? (
+              [1, 2, 3, 4, 5, 6].map(i => (
+                <div key={i} className="h-96 rounded-xl bg-dark-200 border border-white/5 animate-pulse" />
+              ))
+            ) : services.length === 0 ? (
+              <div className="col-span-full text-center py-20 text-gray-500">No services available yet.</div>
+            ) : (
+              services.map((service, i) => {
               const Icon = typeof service.icon === 'string' ? (FaIcons[service.icon] || FaIcons.FaWrench) : service.icon;
               return (
                 <motion.div
@@ -75,7 +82,9 @@ export default function Services() {
                   </div>
                   <div className="p-7">
                     <h2 className="font-heading text-white font-bold text-xl mb-3 group-hover:text-gold transition-colors">{service.title}</h2>
-                    <p className="text-gray-400 text-sm leading-relaxed mb-5">{service.description}</p>
+                    <p className="text-gray-400 text-sm leading-relaxed mb-5 line-clamp-3">
+                      {service.description ? service.description.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').trim() : ''}
+                    </p>
                     <ul className="space-y-2 mb-6">
                       {(service.features || []).map(f => (
                         <li key={f} className="flex items-center gap-2 text-gray-400 text-xs">
@@ -91,7 +100,7 @@ export default function Services() {
                   <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold-gradient scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
                 </motion.div>
               );
-            })}
+            }))}
           </div>
         </div>
       </section>

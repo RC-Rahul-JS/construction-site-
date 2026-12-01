@@ -8,11 +8,11 @@ import { addDocument } from '../firebase/firestore';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 
 export default function Contact() {
-  const { settings, phoneLink, waLink, displayPhone, displayWhatsapp, emailjs: keys } = useSiteSettings();
+  const { settings, phoneLink, waLink, displayPhone, displayPhone2, displayWhatsapp, emailjs: keys } = useSiteSettings();
 
   const contactInfo = [
     { icon: FiMapPin, title: 'Office Address', lines: [settings.address] },
-    { icon: FiPhone, title: 'Call & WhatsApp', lines: [`Call: ${displayPhone}`, settings.whatsapp ? `WhatsApp: ${displayWhatsapp}` : ''].filter(Boolean) },
+    { icon: FiPhone, title: 'Call & WhatsApp', lines: [`Call: ${displayPhone} (Yogesh Thakur)`, displayPhone2 ? `Call: ${displayPhone2} (Er. Lalit Bhangre)` : '', settings.whatsapp ? `WhatsApp: ${displayWhatsapp}` : ''].filter(Boolean) },
     { icon: FiMail, title: 'Email Address', lines: [settings.email, settings.emailProjects].filter(Boolean) },
     { icon: FiClock, title: 'Working Hours', lines: ['Mon – Sat: 9:00 AM – 7:00 PM', 'Sunday: 10:00 AM – 2:00 PM'] },
   ];
@@ -72,8 +72,8 @@ export default function Contact() {
   return (
     <>
       <Helmet>
-        <title>Contact Us | BuildCraft Construction</title>
-        <meta name="description" content="Get in touch with BuildCraft Construction for free consultation, project quotation, or any queries about construction services in Pune and Maharashtra." />
+        <title>Contact Us | JabaliCircle Construction</title>
+        <meta name="description" content="Get in touch with JabaliCircle Construction for free consultation, project quotation, or any queries about construction services in Seoni and across India." />
       </Helmet>
 
       {/* Hero */}
@@ -165,15 +165,14 @@ export default function Contact() {
                       <label className="block text-gray-400 text-xs mb-2">Service Interested In</label>
                       <select value={form.service} onChange={e => setForm({ ...form, service: e.target.value })} className="select-field">
                         <option value="">Select a service</option>
-                        <option>Architecture</option>
-                        <option>Home Construction</option>
-                        <option>Bungalow Design</option>
-                        <option>Interior Design</option>
-                        <option>Renovation</option>
-                        <option>Vastu Consultant</option>
-                        <option>Turnkey Project</option>
-                        <option>Commercial Project</option>
+                        <option>Architectural Design</option>
+                        <option>Building Planning</option>
+                        <option>Map Approval</option>
                         <option>Structural Design</option>
+                        <option>Construction</option>
+                        <option>Turn Key Project</option>
+                        <option>Land Survey with Advance instrument</option>
+                        <option>Colony Planning & Development</option>
                       </select>
                     </div>
                     <div>
@@ -207,16 +206,28 @@ export default function Contact() {
 
           {/* Map */}
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-            className="mt-14 rounded-2xl overflow-hidden border border-white/5 h-[400px]">
-            <iframe
-              title="BuildCraft Office Location"
-              src={settings.googleMapsEmbed || "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.265588856342!2d73.77802531489144!3d18.559090187382286!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf2e67461101%3A0xa9e05b68df87d9e5!2sBaner%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"}
-              width="100%"
-              height="100%"
-              style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg)' }}
-              allowFullScreen
-              loading="lazy"
-            />
+            className="mt-14 rounded-2xl overflow-hidden border border-white/5 relative">
+            <div className="absolute top-4 right-4 z-10">
+              <a
+                href={settings.googleMapsLink || "https://www.google.com/maps/search/3HR2%2B86M%2C%20PWD%20Colony%2C%20Barapatthar%2C%20Seoni%2C%20Madhya%20Pradesh%20480661%2C%20India/@22.0909,79.5508,17z?hl=en"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold text-xs py-2 px-4 shadow-lg flex items-center gap-1.5"
+              >
+                <FiMapPin size={13} /> View on Google Maps
+              </a>
+            </div>
+            <div className="h-[420px]">
+              <iframe
+                title="JabaliCircle Office Location"
+                src={settings.googleMapsEmbed || "https://maps.google.com/maps?q=22.0909,79.5508&hl=en&z=17&output=embed"}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
           </motion.div>
         </div>
       </section>

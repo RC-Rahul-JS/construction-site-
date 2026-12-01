@@ -5,7 +5,7 @@ const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
   const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem('buildcraft-theme');
+    const saved = localStorage.getItem('jabalicircle-theme');
     return saved ? saved === 'dark' : true;
   });
 
@@ -18,7 +18,7 @@ export function ThemeProvider({ children }) {
       root.classList.add('light');
       root.classList.remove('dark');
     }
-    localStorage.setItem('buildcraft-theme', isDark ? 'dark' : 'light');
+    localStorage.setItem('jabalicircle-theme', isDark ? 'dark' : 'light');
   }, [isDark]);
 
   const toggleTheme = () => setIsDark(prev => !prev);

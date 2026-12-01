@@ -72,7 +72,7 @@ export default function WhyChooseUs() {
             <div className="relative w-full max-w-[300px] lg:max-w-full rounded-2xl overflow-hidden shadow-2xl">
               <img
                 src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80"
-                alt="BuildCraft team"
+                alt="JabaliCircle team"
                 className="w-full h-[380px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-transparent to-transparent" />

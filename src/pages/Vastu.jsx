@@ -38,8 +38,8 @@ export default function Vastu() {
   return (
     <>
       <Helmet>
-        <title>Vastu Consultant | BuildCraft Construction</title>
-        <meta name="description" content="Expert Vastu Shastra consultancy for homes, offices, and plots. Certified Vastu consultant in Pune and Maharashtra." />
+        <title>Vastu Consultant | JabaliCircle Construction</title>
+        <meta name="description" content="Expert Vastu Shastra consultancy for homes, offices, and plots. Certified Vastu consultant in Seoni and across India." />
       </Helmet>
 
       {/* Hero */}
@@ -107,12 +107,14 @@ export default function Vastu() {
               </div>
 
               <div className="mt-8 p-6 bg-dark-200 rounded-2xl border border-gold/20">
-                <div className="flex flex-wrap gap-4">
-                  <img src="https://randomuser.me/api/portraits/women/56.jpg" alt="Vastu Expert" className="w-14 h-14 rounded-full border-2 border-gold/30" />
+                <div className="flex flex-wrap gap-4 items-center">
+                  <div className="w-14 h-14 rounded-full border-2 border-gold/30 bg-gold/10 flex items-center justify-center shrink-0 text-gold">
+                    <FiCompass size={28} />
+                  </div>
                   <div>
-                    <p className="text-white font-semibold">Pooja Verma</p>
-                    <p className="text-gold text-xs mb-2">Certified Vastu Consultant • 10 Years Experience</p>
-                    <p className="text-gray-400 text-xs">I have helped 500+ families transform their homes and offices using authentic Vastu principles for prosperity and peace.</p>
+                    <p className="text-white font-semibold">JabaliCircle Vastu Consultancy</p>
+                    <p className="text-gold text-xs mb-2">Certified Vastu Experts • 10+ Years Experience</p>
+                    <p className="text-gray-400 text-xs">We have helped 500+ families transform their homes and offices using authentic Vastu principles for prosperity and peace.</p>
                   </div>
                 </div>
               </div>

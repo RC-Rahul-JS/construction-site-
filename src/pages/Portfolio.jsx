@@ -1,4 +1,3 @@
-// src/pages/Portfolio.jsx
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -39,7 +38,7 @@ export default function Portfolio() {
     setLightboxOpen(true);
   };
 
-  if (loading) return <section className="section-py pt-40 bg-dark text-white text-center">Loading portfolio...</section>;
+  // We no longer return early for loading, so the Hero section renders immediately!
 
   return (
     <>
@@ -83,9 +82,16 @@ export default function Portfolio() {
             ))}
           </div>
 
-          {/* Projects Grid */}
-          <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AnimatePresence>
+          {loading ? (
+            <div className="py-20 text-center flex flex-col items-center justify-center">
+              <div className="loader-ring mb-4" />
+              <p className="text-gold">Loading projects...</p>
+            </div>
+          ) : (
+            <>
+              {/* Projects Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <AnimatePresence mode="popLayout">
               {filtered.map((project, i) => (
                 <motion.div
                   key={project.id}
@@ -128,11 +134,11 @@ export default function Portfolio() {
                     <div className="absolute top-4 left-4 flex gap-2">
                       <span className={`px-2.5 py-1 rounded-full text-[10px] font-semibold
                         ${project.status === 'Completed' ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-gold/20 text-gold border border-gold/30'}`}>
-                        {project.status}
+                        {project.status || 'In Progress'}
                       </span>
                     </div>
                     <div className="absolute top-4 right-4">
-                      <span className="tag text-[10px]">{project.categoryLabel}</span>
+                      <span className="tag text-[10px]">{project.categoryLabel || project.category}</span>
                     </div>
                   </div>
 
@@ -140,9 +146,9 @@ export default function Portfolio() {
                   <div className="p-5">
                     <h3 className="font-heading text-white font-bold text-lg mb-2 group-hover:text-gold transition-colors">{project.title}</h3>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400 mb-3">
-                      <span className="flex items-center gap-1"><FiMapPin size={10} className="text-gold" />{project.location}</span>
-                      <span>{project.area}</span>
-                      <span>{project.year}</span>
+                      <span className="flex items-center gap-1"><FiMapPin size={10} className="text-gold" />{project.location || 'Location Not Specified'}</span>
+                      <span>{project.area || 'Area N/A'}</span>
+                      <span>{project.year || 'Ongoing'}</span>
                     </div>
                     <div className="progress-bar">
                       <div className="progress-fill" style={{ width: `${project.progress || 100}%` }} />
@@ -155,10 +161,12 @@ export default function Portfolio() {
                 </motion.div>
               ))}
             </AnimatePresence>
-          </motion.div>
+          </div>
 
           {filtered.length === 0 && (
             <div className="text-center py-20 text-gray-500">No projects in this category yet.</div>
+          )}
+            </>
           )}
         </div>
       </section>

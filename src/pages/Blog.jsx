@@ -31,8 +31,8 @@ export default function Blog() {
   return (
     <>
       <Helmet>
-        <title>Blog | BuildCraft Construction</title>
-        <meta name="description" content="Expert construction tips, design trends, Vastu guidance, and building insights from BuildCraft's team." />
+        <title>Blog | JabaliCircle Construction</title>
+        <meta name="description" content="Expert construction tips, design trends, Vastu guidance, and building insights from JabaliCircle's team." />
       </Helmet>
 
       {/* Hero */}

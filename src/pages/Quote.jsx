@@ -8,12 +8,14 @@ import { addDocument } from '../firebase/firestore';
 const steps = ['Project Type', 'Requirements', 'Budget & Timeline', 'Contact Info'];
 
 const projectTypes = [
-  { id: 'home', label: 'Home Construction', icon: '🏠' },
-  { id: 'bungalow', label: 'Bungalow Design', icon: '🏡' },
-  { id: 'commercial', label: 'Commercial Project', icon: '🏢' },
-  { id: 'renovation', label: 'Renovation', icon: '🔨' },
-  { id: 'interior', label: 'Interior Design', icon: '🛋️' },
-  { id: 'turnkey', label: 'Turnkey Project', icon: '🔑' },
+  { id: 'architectural', label: 'Architectural Design', icon: '📐' },
+  { id: 'building-planning', label: 'Building Planning', icon: '📋' },
+  { id: 'map-approval', label: 'Map Approval', icon: '📜' },
+  { id: 'structural', label: 'Structural Design', icon: '🧱' },
+  { id: 'construction', label: 'Construction', icon: '🏗️' },
+  { id: 'turnkey', label: 'Turn Key Project', icon: '🔑' },
+  { id: 'land-survey', label: 'Land Survey with Advance instrument', icon: '🧭' },
+  { id: 'colony-planning', label: 'Colony Planning & Development', icon: '🏙️' },
 ];
 
 const qualities = [
@@ -74,8 +76,8 @@ export default function Quote() {
   return (
     <>
       <Helmet>
-        <title>Get a Quote | BuildCraft Construction</title>
-        <meta name="description" content="Get a free construction quote from BuildCraft. Fill in your project details and receive a detailed estimate within 24 hours." />
+        <title>Get a Quote | JabaliCircle Construction</title>
+        <meta name="description" content="Get a free construction quote from JabaliCircle. Fill in your project details and receive a detailed estimate within 24 hours." />
       </Helmet>
 
       <div className="min-h-screen bg-dark pt-32 pb-20">
@@ -215,7 +217,7 @@ export default function Quote() {
                     </div>
                     <div>
                       <label className="block text-gray-400 text-xs mb-2">City / Location</label>
-                      <input type="text" value={data.city} onChange={e => setData({ ...data, city: e.target.value })} placeholder="Pune, Maharashtra" className="input-field" />
+                      <input type="text" value={data.city} onChange={e => setData({ ...data, city: e.target.value })} placeholder="Seoni, Madhya Pradesh" className="input-field" />
                     </div>
                   </div>
                   {/* Summary */}

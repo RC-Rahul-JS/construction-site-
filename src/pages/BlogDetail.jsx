@@ -25,11 +25,17 @@ export default function BlogDetail() {
       .finally(() => setLoading(false));
   }, [slug]);
 
-  if (loading) return (
-    <div className="min-h-screen bg-dark pt-32 flex items-center justify-center">
-      <div className="text-gold animate-pulse text-lg">Loading article...</div>
-    </div>
-  );
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-dark pt-32 pb-24">
+        <div className="container-custom max-w-3xl text-center">
+           <div className="animate-pulse w-full h-96 bg-dark-200 rounded-xl mb-8"></div>
+           <div className="animate-pulse w-4/5 h-12 bg-dark-200 rounded mx-auto mb-4"></div>
+           <div className="animate-pulse w-1/3 h-6 bg-dark-200 rounded mx-auto mt-6"></div>
+        </div>
+      </div>
+    );
+  }
 
   if (!post) {
     return (
@@ -53,14 +59,14 @@ export default function BlogDetail() {
   const content = post.content || '';
   const related = allBlogs.filter(b => b.slug !== slug && b.category === post.category).slice(0, 3);
   const otherBlogs = allBlogs.filter(b => b.slug !== slug).slice(0, 3);
-  const shareUrl = encodeURIComponent(`https://buildcraft.in/blog/${slug}`);
+  const shareUrl = encodeURIComponent(`https://jabalicircle.in/blog/${slug}`);
   const shareTitle = encodeURIComponent(post.title);
   const tags = post.tags || [];
 
   return (
     <>
       <Helmet>
-        <title>{post.title} | BuildCraft Blog</title>
+        <title>{post.title} | JabaliCircle Blog</title>
         <meta name="description" content={excerpt} />
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={excerpt} />
@@ -161,9 +167,9 @@ export default function BlogDetail() {
                 }
                 <div>
                   <p className="text-white font-semibold font-heading text-lg mb-0.5">{post.author}</p>
-                  <p className="text-gold text-xs mb-3">Expert at BuildCraft Construction</p>
+                  <p className="text-gold text-xs mb-3">Expert at JabaliCircle Construction</p>
                   <p className="text-gray-400 text-sm leading-relaxed">
-                    A seasoned professional at BuildCraft with deep expertise in {(post.category || '').toLowerCase()}. Passionate about sharing knowledge that helps clients make informed decisions about their projects.
+                    A seasoned professional at JabaliCircle with deep expertise in {(post.category || '').toLowerCase()}. Passionate about sharing knowledge that helps clients make informed decisions about their projects.
                   </p>
                 </div>
               </div>

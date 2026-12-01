@@ -7,6 +7,7 @@ import { FiSearch, FiStar, FiUser, FiArrowLeft } from 'react-icons/fi';
 import { FaQuoteLeft } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import SectionTitle from '../components/SectionTitle';
+import { testimonials as fallbackTestimonials } from '../data/testimonials';
 
 export default function Reviews() {
   const [reviews, setReviews] = useState([]);
@@ -15,8 +16,17 @@ export default function Reviews() {
 
   useEffect(() => {
     getDocuments('testimonials', { filters: [{ field: 'approved', op: '==', value: true }] })
-      .then(data => setReviews(data))
-      .catch(() => setReviews([]))
+      .then(data => {
+        const combined = [...data];
+        const existingIds = new Set(data.map(t => String(t.id)));
+        fallbackTestimonials.forEach(t => {
+          if (!existingIds.has(String(t.id))) {
+            combined.push(t);
+          }
+        });
+        setReviews(combined);
+      })
+      .catch(() => setReviews(fallbackTestimonials))
       .finally(() => setLoading(false));
   }, []);
 
@@ -28,8 +38,8 @@ export default function Reviews() {
   return (
     <>
       <Helmet>
-        <title>Client Reviews | BuildCraft Construction</title>
-        <meta name="description" content="Read what our clients have to say about their experience with BuildCraft Construction." />
+        <title>Client Reviews | JabaliCircle Construction</title>
+        <meta name="description" content="Read what our clients have to say about their experience with JabaliCircle Construction." />
       </Helmet>
 
       <section className="relative pt-32 pb-20 bg-dark-100 overflow-hidden">
@@ -43,7 +53,7 @@ export default function Reviews() {
               Client <span className="text-gradient-gold">Reviews</span>
             </h1>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto mb-8">
-              Discover why homeowners and developers across Maharashtra trust BuildCraft.
+              Discover why homeowners and developers across India trust JabaliCircle.
             </p>
             
             <div className="max-w-md mx-auto relative">

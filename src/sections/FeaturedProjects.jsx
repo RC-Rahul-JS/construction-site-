@@ -18,11 +18,16 @@ export default function FeaturedProjects() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getDocuments('projects', { filters: [{ field: 'featured', op: '==', value: true }] })
+    getDocuments('portfolio')
       .then(data => {
-        setFeatured(data.length > 0 ? [...data, ...fallbackProjects.filter(p => p.featured)] : fallbackProjects.filter(p => p.featured));
+        if (data && data.length > 0) {
+          const onlyFeatured = data.filter(p => p.featured === true);
+          setFeatured((onlyFeatured.length > 0 ? onlyFeatured : data).slice(0, 8));
+        } else {
+          setFeatured(fallbackProjects.filter(p => p.featured).slice(0, 8));
+        }
       })
-      .catch(() => setFeatured(fallbackProjects.filter(p => p.featured)))
+      .catch(() => setFeatured(fallbackProjects.filter(p => p.featured).slice(0, 8)))
       .finally(() => setLoading(false));
   }, []);
 

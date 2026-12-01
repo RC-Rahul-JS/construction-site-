@@ -18,7 +18,7 @@ const steps = [
 
 export default function ConstructionProcess() {
   return (
-    <section className="section-py bg-dark relative overflow-hidden">
+    <section className="hidden lg:block py-14 bg-dark relative overflow-hidden">
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-5"
         style={{
@@ -38,38 +38,38 @@ export default function ConstructionProcess() {
         {/* Steps */}
         <div className="relative">
           {/* Connecting line (desktop) */}
-          <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
+          <div className="hidden lg:block absolute top-9 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-6 lg:gap-4">
+          <div className="grid grid-cols-7 gap-3">
             {steps.map((step, i) => {
               const Icon = step.icon;
               return (
                 <motion.div
                   key={step.step}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.08 }}
                   className="process-step group"
                 >
                   {/* Icon circle */}
-                  <div className="relative mb-4">
-                    <div className="w-24 h-24 rounded-full bg-dark-200 border-2 border-white/10 flex items-center justify-center
+                  <div className="relative mb-3">
+                    <div className="w-[72px] h-[72px] rounded-full bg-dark-200 border-2 border-white/10 flex items-center justify-center
                     group-hover:border-gold group-hover:bg-gold/5 transition-all duration-400 mx-auto relative z-10">
-                      <Icon size={28} className="text-gray-400 group-hover:text-gold transition-colors duration-300" />
+                      <Icon size={22} className="text-gray-400 group-hover:text-gold transition-colors duration-300" />
                     </div>
                     {/* Step number */}
-                    <div className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-gold flex items-center justify-center
-                    text-dark text-[10px] font-bold z-20 mx-auto"
-                      style={{ right: 'calc(50% - 48px)' }}
+                    <div className="absolute -top-1 w-6 h-6 rounded-full bg-gold flex items-center justify-center
+                    text-dark text-[9px] font-bold z-20"
+                      style={{ right: 'calc(50% - 36px)' }}
                     >
                       {step.step}
                     </div>
                   </div>
-                  <h4 className="font-heading text-white font-semibold text-sm mb-2 group-hover:text-gold transition-colors">
+                  <h4 className="font-heading text-white font-semibold text-[13px] mb-1.5 group-hover:text-gold transition-colors">
                     {step.title}
                   </h4>
-                  <p className="text-gray-500 text-xs leading-relaxed px-2">
+                  <p className="text-gray-500 text-[11px] leading-snug px-1">
                     {step.desc}
                   </p>
                 </motion.div>

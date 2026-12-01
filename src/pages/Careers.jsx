@@ -51,8 +51,8 @@ export default function Careers() {
   return (
     <>
       <Helmet>
-        <title>Careers | BuildCraft Construction</title>
-        <meta name="description" content="Join BuildCraft Construction team. Explore exciting career opportunities in architecture, engineering, interior design, and project management." />
+        <title>Careers | JabaliCircle Construction</title>
+        <meta name="description" content="Join JabaliCircle Construction team. Explore exciting career opportunities in architecture, engineering, interior design, and project management." />
       </Helmet>
 
       {/* Hero */}

@@ -17,8 +17,8 @@ export default function Home() {
   return (
     <>
       <Helmet>
-        <title>BuildCraft Construction | Premium Architecture & Construction in Maharashtra</title>
-        <meta name="description" content="BuildCraft is Maharashtra's premier construction company offering architecture, bungalow design, interior design, renovation, Vastu consultancy, and turnkey construction services." />
+        <title>JabaliCircle Construction | Premium Architecture & Construction in India</title>
+        <meta name="description" content="JabaliCircle is India's premier construction company offering turnkey construction, architecture, bungalow design, interior design, renovation, and Vastu consultancy services across India, with our main location in Seoni, M.P." />
       </Helmet>
       <HeroSlider />
       <StatsCounter />
@@ -30,7 +30,7 @@ export default function Home() {
       <CostCalculator />
       <TeamSection />
       <FAQSection />
-      <BlogPreview />
+      {/* <BlogPreview /> */}
       <CTABanner />
     </>
   );
