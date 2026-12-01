@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
@@ -11,6 +11,7 @@ import { categories } from '../data/projects';
 import CTABanner from '../sections/CTABanner';
 
 export default function Portfolio() {
+  const navigate = useNavigate();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('all');
@@ -100,7 +101,8 @@ export default function Portfolio() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.4 }}
-                  className="project-card group rounded-2xl overflow-hidden bg-dark-200 border border-white/5 hover:border-gold/30 hover:shadow-gold transition-all duration-500"
+                  onClick={() => navigate(`/portfolio/${project.id}`)}
+                  className="project-card group rounded-2xl overflow-hidden bg-dark-200 border border-white/5 hover:border-gold/30 hover:shadow-gold transition-all duration-500 cursor-pointer"
                 >
                   {/* Image */}
                   <div className="relative h-64 overflow-hidden">
@@ -115,7 +117,7 @@ export default function Portfolio() {
                     {/* Hover overlay */}
                     <div className="absolute inset-0 bg-dark/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
                       <button
-                        onClick={() => openLightbox(i)}
+                        onClick={(e) => { e.stopPropagation(); openLightbox(i); }}
                         className="w-12 h-12 rounded-full bg-gold text-dark flex items-center justify-center hover:bg-gold-light transition-colors"
                         aria-label="View full image"
                       >
@@ -123,6 +125,7 @@ export default function Portfolio() {
                       </button>
                       <Link
                         to={`/portfolio/${project.id}`}
+                        onClick={(e) => e.stopPropagation()}
                         className="w-12 h-12 rounded-full bg-white/10 border border-white/30 text-white flex items-center justify-center hover:bg-white/20 transition-colors backdrop-blur-sm"
                         aria-label="View project details"
                       >

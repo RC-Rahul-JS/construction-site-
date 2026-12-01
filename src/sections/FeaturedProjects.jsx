@@ -68,77 +68,78 @@ export default function FeaturedProjects() {
         >
           {featured.map((project) => (
             <SwiperSlide key={project.id}>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="group bg-dark-200 rounded-2xl overflow-hidden border border-white/5 hover:border-gold/30
-                transition-all duration-500 hover:shadow-gold hover:-translate-y-1"
-              >
-                {/* Image */}
-                <div className="relative h-44 overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark-200 via-transparent to-transparent" />
-                  {/* Status badge */}
-                  <div className={`absolute top-3 left-3 px-2 py-0.5 rounded-full text-[9px] font-semibold
-                    ${project.status === 'Completed' ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-gold/20 text-gold border border-gold/30'}`}>
-                    {project.status}
-                  </div>
-                  <div className="absolute top-3 right-3">
-                    <span className="tag text-[8px] px-1.5 py-0.5">{project.categoryLabel}</span>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-4">
-                  <h3 className="font-heading text-white font-bold text-[13px] mb-2 group-hover:text-gold transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <div className="flex flex-wrap gap-2 mb-3 text-[9px] text-gray-400">
-                    <span className="flex items-center gap-1">
-                      <FiMapPin size={9} className="text-gold" />
-                      {project.location}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <FiClock size={9} className="text-gold" />
-                      {project.duration || project.year}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <FaRupeeSign size={8} className="text-gold" />
-                      {project.budget}
-                    </span>
-                  </div>
-
-                  {/* Progress bar */}
-                  <div className="mb-3">
-                    <div className="flex justify-between text-[9px] mb-1">
-                      <span className="text-gray-500">Completion</span>
-                      <span className="text-gold font-semibold">{project.progress || 100}%</span>
+              <Link to={`/portfolio/${project.id}`} className="block">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
+                  className="group bg-dark-200 rounded-2xl overflow-hidden border border-white/5 hover:border-gold/30
+                  transition-all duration-500 hover:shadow-gold hover:-translate-y-1 cursor-pointer"
+                >
+                  {/* Image */}
+                  <div className="relative h-44 overflow-hidden">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-dark-200 via-transparent to-transparent" />
+                    {/* Status badge */}
+                    <div className={`absolute top-3 left-3 px-2 py-0.5 rounded-full text-[9px] font-semibold
+                      ${project.status === 'Completed' ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-gold/20 text-gold border border-gold/30'}`}>
+                      {project.status}
                     </div>
-                    <div className="progress-bar h-1">
-                      <div
-                        className="progress-fill"
-                        style={{ width: `${project.progress || 100}%` }}
-                      />
+                    <div className="absolute top-3 right-3">
+                      <span className="tag text-[8px] px-1.5 py-0.5">{project.categoryLabel || project.category}</span>
                     </div>
                   </div>
 
-                  <Link
-                    to={`/portfolio/${project.id}`}
-                    className="inline-flex items-center gap-1.5 text-gold text-[9px] font-semibold uppercase tracking-wide
-                    hover:gap-2.5 transition-all duration-300"
-                  >
-                    View Details <FiArrowRight size={9} />
-                  </Link>
-                </div>
-              </motion.div>
+                  {/* Content */}
+                  <div className="p-4">
+                    <h3 className="font-heading text-white font-bold text-[13px] mb-2 group-hover:text-gold transition-colors">
+                      {project.title}
+                    </h3>
+
+                    <div className="flex flex-wrap gap-2 mb-3 text-[9px] text-gray-400">
+                      <span className="flex items-center gap-1">
+                        <FiMapPin size={9} className="text-gold" />
+                        {project.location}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <FiClock size={9} className="text-gold" />
+                        {project.duration || project.year}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <FaRupeeSign size={8} className="text-gold" />
+                        {project.budget}
+                      </span>
+                    </div>
+
+                    {/* Progress bar */}
+                    <div className="mb-3">
+                      <div className="flex justify-between text-[9px] mb-1">
+                        <span className="text-gray-500">Completion</span>
+                        <span className="text-gold font-semibold">{project.progress || 100}%</span>
+                      </div>
+                      <div className="progress-bar h-1">
+                        <div
+                          className="progress-fill"
+                          style={{ width: `${project.progress || 100}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <span
+                      className="inline-flex items-center gap-1.5 text-gold text-[9px] font-semibold uppercase tracking-wide
+                      group-hover:gap-2.5 transition-all duration-300"
+                    >
+                      View Details <FiArrowRight size={9} />
+                    </span>
+                  </div>
+                </motion.div>
+              </Link>
             </SwiperSlide>
           ))}
         </Swiper>

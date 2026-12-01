@@ -60,32 +60,32 @@ export default function ProjectDetail() {
     { icon: FiUser, label: 'Client', value: project.client },
   ];
 
-  // Process galleries for backward compatibility
-  let galleries = project.imageCategories || [];
-  if (galleries.length === 0 && project.images && project.images.length > 0) {
-      // Legacy flat images array
-      const filteredLegacyImages = project.images.filter(img => img !== project.image);
-      if (filteredLegacyImages.length > 0) {
-          galleries = [{ category: 'Gallery', images: filteredLegacyImages }];
-      }
+  // Process galleries for backward compatibility & always include cover image
+  let rawGalleries = project.imageCategories || [];
+  if (rawGalleries.length === 0 && project.images && project.images.length > 0) {
+    rawGalleries = [{ category: 'Gallery', images: project.images }];
   }
 
-  const galleryCategories = ['All', ...new Set(galleries.map(g => g.category))];
-  
-  // Flatten all images for the lightbox, but filter them for the grid
-  const allGalleryImages = galleries.flatMap(g => g.images);
+  const coverUrl = project.image || (project.images && project.images[0]) || '';
+  const uniqueGallerySet = new Set();
+  if (coverUrl) uniqueGallerySet.add(coverUrl);
+  rawGalleries.forEach(g => (g.images || []).forEach(img => { if (img) uniqueGallerySet.add(img); }));
+
+  const allGalleryImages = Array.from(uniqueGallerySet);
+  const galleryCategories = rawGalleries.length > 1
+    ? ['All', ...new Set(rawGalleries.map(g => g.category))]
+    : [];
+
   const lightboxSlides = allGalleryImages.map(img => ({ src: img, alt: project.title }));
-  
-  const displayImages = activeCategory === 'All' 
-    ? allGalleryImages 
-    : galleries.find(g => g.category === activeCategory)?.images || [];
+
+  const displayImages = activeCategory === 'All'
+    ? allGalleryImages
+    : rawGalleries.find(g => g.category === activeCategory)?.images || [];
 
   const openLightbox = (url) => {
     const index = allGalleryImages.indexOf(url);
-    if (index !== -1) {
-       setLightboxIndex(index);
-       setLightboxOpen(true);
-    }
+    setLightboxIndex(index !== -1 ? index : 0);
+    setLightboxOpen(true);
   };
 
   return (
@@ -95,91 +95,133 @@ export default function ProjectDetail() {
         <meta name="description" content={project.shortDesc || project.description} />
       </Helmet>
 
-      {/* Hero */}
-      <section className="relative pt-32 pb-24 overflow-hidden">
+      {/* Hero Header */}
+      <section className="relative pt-28 pb-12 overflow-hidden bg-dark-100">
         <div className="absolute inset-0">
-          <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-dark/95 via-dark/80 to-dark/30" />
+          {coverUrl && <img src={coverUrl} alt={project.title} className="w-full h-full object-cover opacity-20" />}
+          <div className="absolute inset-0 bg-gradient-to-b from-dark/90 via-dark/85 to-dark" />
         </div>
         <div className="container-custom relative z-10">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-2xl">
-            <Link to="/portfolio" className="inline-flex items-center gap-2 text-gold text-sm mb-6 hover:gap-3 transition-all">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl">
+            <Link to="/portfolio" className="inline-flex items-center gap-2 text-gold text-sm mb-5 hover:gap-3 transition-all">
               <FiArrowLeft size={14} /> Back to Portfolio
             </Link>
-            <span className="tag mb-4 inline-block">{project.categoryLabel || project.category}</span>
-            <h1 className="font-heading text-5xl font-bold text-white mb-3">{project.title}</h1>
+            <div className="mb-3">
+              <span className="tag inline-block">{project.categoryLabel || project.category}</span>
+            </div>
+            <h1 className="font-heading text-4xl sm:text-5xl font-bold text-white mb-3">{project.title}</h1>
             {project.shortDesc && (
-              <p className="text-gold text-xl font-heading italic mb-4 border-l-2 border-gold pl-4 py-1">{project.shortDesc}</p>
+              <p className="text-gold text-lg sm:text-xl font-heading italic border-l-2 border-gold pl-4 py-1">{project.shortDesc}</p>
             )}
           </motion.div>
         </div>
       </section>
 
-      {/* Project Details */}
-      <section className="section-py bg-dark">
+      {/* 1. Cover Image + 2. Full Gallery (Cover + All Gallery Images) */}
+      <section className="pt-4 pb-12 bg-dark">
+        <div className="container-custom">
+          {/* Primary Cover Image */}
+          {coverUrl && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              onClick={() => openLightbox(coverUrl)}
+              className="relative rounded-2xl overflow-hidden h-[280px] sm:h-[420px] lg:h-[500px] mb-12 border border-white/10 group cursor-pointer shadow-2xl"
+            >
+              <img
+                src={coverUrl}
+                alt={project.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+              <div className="absolute top-4 left-4">
+                <span className="px-3 py-1 rounded-full bg-gold text-dark text-xs font-bold uppercase tracking-wider shadow">
+                  Cover Image
+                </span>
+              </div>
+              <div className="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-dark/80 border border-gold/40 text-gold flex items-center justify-center group-hover:bg-gold group-hover:text-dark transition-all">
+                <FiMaximize2 size={18} />
+              </div>
+            </motion.div>
+          )}
+
+          {/* Cover + Complete Gallery Grid */}
+          {allGalleryImages.length > 0 && (
+            <div className="mb-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-white/10 pb-4">
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
+                  Project <span className="text-gradient-gold">Gallery</span>
+                </h2>
+                <span className="text-xs text-gray-400">{displayImages.length} Photos</span>
+              </div>
+
+              {/* Category Filters */}
+              {galleryCategories.length > 2 && (
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {galleryCategories.map(cat => (
+                    <button
+                      key={cat}
+                      onClick={() => setActiveCategory(cat)}
+                      className={`filter-btn text-xs ${activeCategory === cat ? 'active' : ''}`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {/* Gallery Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <AnimatePresence mode="popLayout">
+                  {displayImages.map((imgUrl, idx) => (
+                    <motion.div
+                      key={imgUrl}
+                      layout
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.3 }}
+                      className="rounded-xl overflow-hidden h-56 sm:h-60 group relative cursor-pointer border border-white/10"
+                      onClick={() => openLightbox(imgUrl)}
+                    >
+                      <img src={imgUrl} alt={`${project.title} photo ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                      {imgUrl === coverUrl && (
+                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-dark/80 border border-gold/40 text-gold text-[10px] font-semibold">
+                          Cover
+                        </span>
+                      )}
+                      <div className="absolute inset-0 bg-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div className="w-11 h-11 rounded-full bg-gold/90 text-dark flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                          <FiMaximize2 size={18} />
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </div>
+              {displayImages.length === 0 && (
+                <div className="text-center py-10 text-gray-500 italic">No images in this category.</div>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 3. Remaining Project Details (Below Cover & Gallery) */}
+      <section className="pt-6 pb-20 bg-dark">
         <div className="container-custom">
           <div className="grid lg:grid-cols-3 gap-10">
             {/* Main Content */}
             <div className="lg:col-span-2">
-              
               <h2 className="font-heading text-3xl font-bold text-white mb-4">About This Project</h2>
               <p className="text-gray-400 leading-relaxed mb-6 whitespace-pre-wrap">{project.description}</p>
-              
+
               {/* Materials */}
               {project.materials && (
-                <div className="mb-12 p-6 glass-card rounded-xl">
+                <div className="mb-8 p-6 glass-card rounded-xl">
                   <h3 className="text-white font-semibold mb-3">Materials & Craftsmanship</h3>
                   <p className="text-gray-400 text-sm leading-relaxed">{project.materials}</p>
-                </div>
-              )}
-
-              {/* Categorized Photo Gallery */}
-              {galleries.length > 0 && (
-                <div className="mb-12 mt-12">
-                  <h3 className="font-heading text-3xl font-bold text-white mb-8 border-b border-white/10 pb-4">Project Gallery</h3>
-                  
-                  {/* Category Filters */}
-                  {galleryCategories.length > 2 && (
-                    <div className="flex flex-wrap gap-2 mb-8">
-                      {galleryCategories.map(cat => (
-                        <button
-                          key={cat}
-                          onClick={() => setActiveCategory(cat)}
-                          className={`filter-btn text-xs ${activeCategory === cat ? 'active' : ''}`}
-                        >
-                          {cat}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Gallery Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <AnimatePresence mode="popLayout">
-                      {displayImages.map((imgUrl, index) => (
-                        <motion.div 
-                          key={imgUrl} 
-                          layout
-                          initial={{ opacity: 0, scale: 0.9 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.9 }}
-                          transition={{ duration: 0.3 }}
-                          className="rounded-xl overflow-hidden h-56 group relative cursor-pointer border border-white/5"
-                          onClick={() => openLightbox(imgUrl)}
-                        >
-                          <img src={imgUrl} alt={`${project.title} gallery`} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                          <div className="absolute inset-0 bg-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                              <div className="w-12 h-12 rounded-full bg-gold/90 text-dark flex items-center justify-center transform scale-50 group-hover:scale-100 transition-transform duration-300">
-                                  <FiMaximize2 size={20} />
-                              </div>
-                          </div>
-                        </motion.div>
-                      ))}
-                    </AnimatePresence>
-                  </div>
-                  {displayImages.length === 0 && (
-                      <div className="text-center py-10 text-gray-500 italic">No images in this category.</div>
-                  )}
                 </div>
               )}
             </div>
