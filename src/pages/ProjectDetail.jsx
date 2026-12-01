@@ -120,40 +120,54 @@ export default function ProjectDetail() {
       {/* 1. Cover Image + 2. Full Gallery (Cover + All Gallery Images) */}
       <section className="pt-4 pb-12 bg-dark">
         <div className="container-custom">
-          {/* Primary Cover Image */}
+          {/* Primary Cover Image (Full Uncropped Showcase) */}
           {coverUrl && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               onClick={() => openLightbox(coverUrl)}
-              className="relative max-w-3xl mx-auto rounded-2xl overflow-hidden h-[200px] sm:h-[260px] lg:h-[320px] mb-10 border border-white/10 group cursor-pointer shadow-2xl"
+              className="relative max-w-4xl mx-auto rounded-2xl overflow-hidden mb-12 p-2.5 sm:p-4 bg-dark-200/90 border border-gold/25 hover:border-gold/50 group cursor-pointer shadow-[0_20px_60px_rgba(0,0,0,0.65)] transition-all duration-300"
             >
+              {/* Soft ambient backdrop so wide/tall images blend naturally */}
               <img
                 src={coverUrl}
-                alt={project.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-20 scale-110 pointer-events-none"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-              <div className="absolute top-4 left-4">
-                <span className="px-3 py-1 rounded-full bg-gold text-dark text-xs font-bold uppercase tracking-wider shadow">
+              <div className="relative z-10 flex items-center justify-center rounded-xl overflow-hidden bg-dark/40">
+                <img
+                  src={coverUrl}
+                  alt={project.title}
+                  className="w-full h-auto max-h-[360px] sm:max-h-[440px] object-contain mx-auto rounded-xl transition-transform duration-500 group-hover:scale-[1.015]"
+                />
+              </div>
+              <div className="absolute top-5 left-5 z-20">
+                <span className="px-3 py-1 rounded-full bg-gold text-dark text-[11px] font-bold uppercase tracking-wider shadow-lg">
                   Cover Image
                 </span>
               </div>
-              <div className="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-dark/80 border border-gold/40 text-gold flex items-center justify-center group-hover:bg-gold group-hover:text-dark transition-all">
-                <FiMaximize2 size={18} />
+              <div className="absolute bottom-5 right-5 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark/85 backdrop-blur-md border border-gold/40 text-gold text-xs font-medium group-hover:bg-gold group-hover:text-dark transition-all shadow-lg">
+                <FiMaximize2 size={14} />
+                <span className="hidden sm:inline">View Full</span>
               </div>
             </motion.div>
           )}
 
-          {/* Cover + Complete Gallery Grid */}
+          {/* Cover + Complete Gallery Masonry (Full Uncropped Images) */}
           {allGalleryImages.length > 0 && (
-            <div className="mb-8">
+            <div className="mb-10">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-white/10 pb-4">
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
-                  Project <span className="text-gradient-gold">Gallery</span>
-                </h2>
-                <span className="text-xs text-gray-400">{displayImages.length} Photos</span>
+                <div>
+                  <span className="text-gold text-xs uppercase tracking-[0.2em] font-semibold block mb-1">Visual Showcase</span>
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
+                    Project <span className="text-gradient-gold">Gallery</span>
+                  </h2>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-gold/10 border border-gold/25 text-gold text-xs font-medium self-start sm:self-auto">
+                  {displayImages.length} {displayImages.length === 1 ? 'Photo' : 'Photos'} • Click any photo to zoom
+                </span>
               </div>
 
               {/* Category Filters */}
@@ -171,34 +185,41 @@ export default function ProjectDetail() {
                 </div>
               )}
 
-              {/* Gallery Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <AnimatePresence mode="popLayout">
-                  {displayImages.map((imgUrl, idx) => (
-                    <motion.div
-                      key={imgUrl}
-                      layout
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.3 }}
-                      className="rounded-xl overflow-hidden h-56 sm:h-60 group relative cursor-pointer border border-white/10"
-                      onClick={() => openLightbox(imgUrl)}
-                    >
-                      <img src={imgUrl} alt={`${project.title} photo ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+              {/* Attractive Full-Image Masonry Grid (Zero Cropping) */}
+              <div className="columns-1 sm:columns-2 lg:columns-3 gap-5">
+                {displayImages.map((imgUrl, idx) => (
+                  <motion.div
+                    key={imgUrl}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.35, delay: Math.min(idx * 0.05, 0.3) }}
+                    className="break-inside-avoid mb-5 rounded-2xl overflow-hidden bg-dark-200 p-1.5 border border-white/10 hover:border-gold/50 hover:shadow-[0_12px_35px_rgba(201,168,76,0.18)] group relative cursor-pointer transition-all duration-300"
+                    onClick={() => openLightbox(imgUrl)}
+                  >
+                    <div className="relative rounded-xl overflow-hidden bg-dark-100">
+                      <img
+                        src={imgUrl}
+                        alt={`${project.title} photo ${idx + 1}`}
+                        className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
+                        loading="lazy"
+                      />
                       {imgUrl === coverUrl && (
-                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-dark/80 border border-gold/40 text-gold text-[10px] font-semibold">
+                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-dark/85 backdrop-blur-sm border border-gold/50 text-gold text-[10px] font-semibold shadow">
                           Cover
                         </span>
                       )}
-                      <div className="absolute inset-0 bg-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <div className="w-11 h-11 rounded-full bg-gold/90 text-dark flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-300">
-                          <FiMaximize2 size={18} />
+                      <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
+                        <span className="text-white text-xs font-medium tracking-wide">
+                          Photo {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <div className="w-9 h-9 rounded-full bg-gold text-dark flex items-center justify-center shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                          <FiMaximize2 size={15} />
                         </div>
                       </div>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
+                    </div>
+                  </motion.div>
+                ))}
               </div>
               {displayImages.length === 0 && (
                 <div className="text-center py-10 text-gray-500 italic">No images in this category.</div>
